@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progetto Barbarino | I Malavoglia - Cap. III</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400;1,600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CONFIGURAZIONE COLORI E VARIABILI --- */
+        :root {
+            --bg-body: #f4f1ea;       /* Carta avorio */
+            --bg-paper: #ffffff;      /* Bianco pulito */
+            --text-primary: #1a1a1a;  /* Nero testo base */
+            --text-meta: #666666;     /* Grigio metadati */
+            --border-deco: #8b4513;   /* Marrone classico */
+            
+            /* --- PALETTE COLORI SINCRONIZZATA --- */
+            --c-term: #666666;    /* Grigio Scuro (Termini difficili) */
+            --c-phrase: #2e7d32;  /* Verde (Sintagmi) */
+            --c-expl: #1565c0;    /* Blu (Espressioni fraseologiche) */
+            --c-proverb: #000000; /* Nero (Proverbi) */
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Crimson Pro', serif;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+            font-size: 18px;
+        }
+
+        /* --- FOGLIO DIGITALE --- */
+        .sheet {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--bg-paper);
+            padding: 70px 90px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            border: 1px solid #dcdcdc;
+            position: relative;
+        }
+
+        /* --- INTESTAZIONE --- */
+        header {
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3em;
+            margin: 0 0 10px 0;
+            color: #2c2c2c;
+            letter-spacing: -0.5px;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4em;
+            font-weight: 400;
+            font-style: italic;
+            color: var(--text-meta);
+            margin: 0;
+        }
+
+        .meta {
+            font-size: 0.85em;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #888;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        /* --- LEGENDA --- */
+        .legend-bar {
+            background-color: #faf9f6;
+            border: 1px solid #eee;
+            padding: 15px;
+            margin-bottom: 50px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            font-size: 0.85em;
+            font-family: sans-serif;
+            color: #333;
+            border-radius: 4px;
+        }
+
+        .legend-item { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+        .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0,0,0,0.1); }
+
+        /* --- TESTO DEL CAPITOLO --- */
+        .text-content {
+            text-align: justify;
+            font-size: 1.15em;
+            margin-bottom: 80px;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        .text-content p {
+            margin-bottom: 1.5em;
+            text-indent: 2.5em;
+        }
+        
+        .text-content p:first-of-type { text-indent: 0; }
+
+        /* Capolettera */
+        .drop-cap {
+            float: left;
+            font-family: 'Playfair Display', serif;
+            font-size: 3.8em;
+            line-height: 0.8;
+            margin-right: 12px;
+            margin-top: 4px;
+            color: var(--border-deco);
+        }
+
+        /* --- LINK INTERATTIVI NEL TESTO --- */
+        a.mark {
+            text-decoration: none;
+            border-bottom: 1px solid;
+            transition: background 0.2s, color 0.2s;
+            cursor: pointer;
+        }
+
+        a.mark:hover { background-color: rgba(0,0,0,0.05); }
+
+        /* CLASSI DI STILE NEL TESTO */
+
+        /* Termini Difficili (Grigio) */
+        .m-term { 
+            color: var(--c-term); 
+            border-bottom: 1px dotted #999; 
+            font-weight: 600;
+        }
+
+        /* Sintagmi (Verde) */
+        .m-phrase { 
+            color: var(--c-phrase); 
+            border-color: var(--c-phrase); 
+        }
+
+        /* Espressioni Fraseologiche (Blu) */
+        .m-expl { 
+            color: var(--c-expl); 
+            border-bottom: 1px dashed var(--c-expl); 
+        }
+
+        /* Proverbi (Nero) */
+        .m-proverb { 
+            color: var(--c-proverb); 
+            border-bottom: 2px double #333;
+            font-style: italic;
+            font-weight: 700;
+        }
+
+        /* --- APPARATO CRITICO (NOTE) --- */
+        .apparatus {
+            border-top: 4px double var(--border-deco);
+            padding-top: 50px;
+        }
+
+        .apparatus h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8em;
+            margin-bottom: 40px;
+            text-align: center;
+            color: var(--text-primary);
+        }
+        
+        .section-header {
+            grid-column: 1 / -1;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2em;
+            color: #666;
+            border-bottom: 1px solid #eee;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            padding-bottom: 5px;
+            font-style: italic;
+        }
+
+        /* Griglia Note */
+        .notes-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        @media (min-width: 900px) {
+            .notes-grid { grid-template-columns: 1fr 1fr; } 
+        }
+
+        /* Design Voce (Entry) */
+        .entry {
+            font-size: 0.95em;
+            padding: 0 15px 15px 20px;
+            border-left: 4px solid #ccc;
+            background: #fff;
+            scroll-margin-top: 20px;
+            transition: background-color 1s;
+        }
+
+        /* Colori bordo voce */
+        .entry.t-term { border-left-color: var(--c-term); }
+        .entry.t-phrase { border-left-color: var(--c-phrase); }
+        .entry.t-proverb { border-left-color: var(--c-proverb); background-color: #fffbfb; }
+        .entry.t-expl { border-left-color: var(--c-expl); }
+
+        .entry-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 10px;
+            font-family: sans-serif;
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 5px;
+        }
+
+        /* Colore del Titolo nella Nota (Lemma) */
+        .lemma {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+        
+        /* Applichiamo il colore anche al titolo della nota */
+        .t-term .lemma { color: var(--c-term); }
+        .t-phrase .lemma { color: var(--c-phrase); }
+        .t-expl .lemma { color: var(--c-expl); }
+        .t-proverb .lemma { color: var(--c-proverb); }
+
+        .back-ref {
+            font-size: 0.7em;
+            text-decoration: none;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .back-ref:hover { color: var(--border-deco); }
+
+        .definition {
+            color: #444;
+            text-align: justify;
+        }
+        
+        .definition p { margin: 0 0 10px 0; }
+
+        .bibl {
+            display: block;
+            margin-top: 8px;
+            font-size: 0.85em;
+            color: #777;
+            font-style: italic;
+            text-align: right;
+            border-top: 1px dashed #eee;
+            padding-top: 4px;
+        }
+
+        /* Animazione Focus */
+        :target {
+            background-color: #fffce0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-radius: 0 4px 4px 0;
+        }
+        
+        /* Mobile adjustment */
+        @media (max-width: 768px) {
+            .sheet { padding: 30px 20px; }
+            h1 { font-size: 2.2em; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sheet">
+        <header>
+            <div class="meta">Università di Catania • Corso Prof. Barbarino</div>
+            <h1>I Malavoglia</h1>
+            <h2>Esegesi puntuale del Capitolo III</h2>
+            <div class="meta">Codifica: Alessandro Zingale & Andrea Modica</div>
+        </header>
+
+        <div class="legend-bar">
+            <span style="font-weight:bold; text-transform:uppercase; margin-right:10px; font-size:0.9em; color:#333;">Legenda:</span>
+            <div class="legend-item"><span class="dot" style="background:var(--c-term)"></span> Termini difficili (Grigio)</div>
+            <div class="legend-item"><span class="dot" style="background:var(--c-phrase)"></span> Sintagmi (Verde)</div>
+            <div class="legend-item"><span class="dot" style="background:var(--c-expl)"></span> Espressioni fraseologiche (Blu)</div>
+            <div class="legend-item"><span class="dot" style="background:var(--c-proverb)"></span> Proverbi (Nero)</div>
+        </div>
+
+        <article class="text-content">
+            <p><span class="drop-cap">D</span>opo la mezzanotte il vento s'era messo <a href="#n_diavolo" id="t_diavolo" class="mark m-expl">a fare il diavolo</a>, come se sul tetto ci fossero tutti i gatti del paese, e a scuotere le imposte. Il mare si udiva <a href="#n_muggire" id="t_muggire" class="mark m-term">muggire</a> attorno ai fariglioni che pareva ci fossero riuniti i buoi della fiera di Sant'Alfio, e il giorno era apparso <a href="#n_giuda" id="t_giuda" class="mark m-phrase">nero peggio dell'anima di Giuda</a>. Insomma una brutta domenica di settembre, di quel settembre traditore che vi lascia andare un <a href="#n_colpo" id="t_colpo" class="mark m-phrase">colpo di mare fra capo e collo</a>, come una schioppettata fra i fichidindia. Le barche del villaggio erano tirate sulla spiaggia, e bene <a href="#n_ammarrate" id="t_ammarrate" class="mark m-term">ammarrate</a> alle grosse pietre sotto il lavatoio; perciò i monelli si divertivano a vociare e fischiare quando si vedeva passare in lontananza qualche vela <a href="#n_sbrindellata" id="t_sbrindellata" class="mark m-term">sbrindellata</a>, in mezzo al vento e alla nebbia, che pareva ci avesse <a href="#n_poppa" id="t_poppa" class="mark m-phrase">il diavolo in poppa</a>; le donne invece si facevano la croce, quasi vedessero cogli occhi la povera gente che vi era dentro.</p>
+
+            <p>Maruzza la Longa non diceva nulla, com'era giusto, ma non poteva star ferma un momento... Gli uomini erano all'osteria, e nella bottega di Pizzuto, o sotto la tettoia del <a href="#n_beccaio" id="t_beccaio" class="mark m-term">beccaio</a>, a veder piovere... Sulla riva c'era soltanto padron 'Ntoni... Padron Fortunato Cipolla, mentre gli facevano la barba, nella bottega di Pizzuto, diceva che non avrebbe dato due <a href="#n_baiocco" id="t_baiocco" class="mark m-term">baiocchi</a> di Bastianazzo e di Menico della Locca, colla Provvidenza e il carico dei lupini.</p>
+
+            <p>- Adesso tutti vogliono fare i negozianti, per arricchire! diceva stringendosi nelle spalle; e poi <a href="#n_mula" id="t_mula" class="mark m-proverb">quando hanno perso la mula vanno cercando la cavezza</a>.</p>
+
+            <p>Nella <a href="#n_bettola" id="t_bettola" class="mark m-term">bettola</a> di suor Mariangela la Santuzza c'era folla: quell'ubbriacone di Rocco Spatu... compare Tino Piedipapera, mastro Turi Zuppiddu... Quell'elefante di mastro Turi Zuppiddu andava distribuendo per ischerzo agli amici dei pugni che avrebbero <a href="#n_accoppare" id="t_accoppare" class="mark m-term">accoppato</a> un bue... Tra tutte e due, padre e figlia, disse compare Turi Zuppiddu, devono <a href="#n_buscare" id="t_buscare" class="mark m-term">buscarne</a> dei bei soldi, con una giornata come questa...</p>
+
+            <p>...Vanni Pizzuto col rasoio in aria, <a href="#n_naso" id="t_naso" class="mark m-phrase">teneva pel naso</a> quelli a cui faceva la barba... e lo <a href="#n_speziale" id="t_speziale" class="mark m-term">speziale</a> se ne stava sull'uscio della bottega... fingendo aver discorsi grossi con don Silvestro...</p>
+
+            <p>- Oggi, andava dicendo Piedipapera, padron 'Ntoni vuol <a href="#n_protestante" id="t_protestante" class="mark m-expl">fare il protestante</a> come don Franco lo speziale.</p>
+
+            <p>La Santuzza, all'ultimo tocco di campana, aveva affidata l'osteria a suo padre... ché gli <a href="#n_avventore" id="t_avventore" class="mark m-term">avventori</a> li conosceva tutti ad uno ad uno...</p>
+
+            <p>La Zuppidda, lì vicino, <a href="#n_abburattava" id="t_abburattava" class="mark m-term">abburattava</a> avemarie... - <a href="#n_oste" id="t_oste" class="mark m-proverb">«Chi fa l'oste deve far buon viso a tutti»</a>, rispose la Zuppidda...</p>
+
+            <p>- Per me, rispose la Vespa, gliel'ho detto a don Giammaria, che non voglio più starci fra le <a href="#n_figlie" id="t_figlie" class="mark m-expl">Figlie di Maria</a> se ci lasciano la Santuzza per superiora... - Va a vedere se la <a href="#n_paranza" id="t_paranza" class="mark m-term">paranza</a> è bene ammarrata...</p>
+
+            <p>- Volete che ve la dica? saltò su la Vespa; la vera disgrazia è toccata allo zio Crocifisso che ha dato i lupini a credenza. <a href="#n_credenza" id="t_credenza" class="mark m-proverb">«Chi fa credenza senza pegno, perde l'amico la roba e l'ingegno»</a>.</p>
+
+            <p>...Al giorno d'oggi, disse padron Cipolla... nessuno è contento del suo stato e vuol <a href="#n_cielo" id="t_cielo" class="mark m-expl">pigliare il cielo a pugni</a>.</p>
+
+            <p>La sera scese triste e fredda; di tanto in tanto soffiava un <a href="#n_buffo" id="t_buffo" class="mark m-term">buffo</a> di <a href="#n_tramontana" id="t_tramontana" class="mark m-term">tramontana</a>, e faceva piovere una spruzzatina d'acqua fina e <a href="#n_cheto" id="t_cheto" class="mark m-term">cheta</a>... il mare nero come la <a href="#n_sciara" id="t_sciara" class="mark m-term">sciara</a>, senza dir altro.</p>
+
+            <p>- Padron 'Ntoni è andato tutto il giorno di qua e di là, come avesse il <a href="#n_tarantola" id="t_tarantola" class="mark m-expl">male della tarantola</a>... Lo zio Crocifisso è andato... per fargli confessare davanti a testimoni che i lupini glieli aveva dati a <a href="#n_cred" id="t_cred" class="mark m-term">credenza</a>...</p>
+
+            <p>- Bravo! questo dicevamo, che se non torna tuo fratello Menico tu resti il <a href="#n_barone" id="t_barone" class="mark m-phrase">barone della casa</a>.</p>
+
+            <p>...Come la videro da lontano, comare Piedipapera e la cugina Anna le vennero incontro, <a href="#n_ventre" id="t_ventre" class="mark m-phrase">colle mani sul ventre, senza dir nulla</a>. Allora ella si <a href="#n_unghie" id="t_unghie" class="mark m-phrase">cacciò le unghie nei capelli con uno strido disperato</a> e corse a rintanarsi in casa.</p>
+        </article>
+
+        <section class="apparatus">
+            <h3>Apparato Critico ed Esegetico</h3>
+            
+            <div class="notes-grid">
+                
+                <div class="section-header">1. Termini difficili</div>
+
+                <div id="n_muggire" class="entry t-term">
+                    <div class="entry-head"><span class="lemma">Muggire</span> <a href="#t_muggire" class="back-ref">↑ Torna</a></div>
+                    <div class="definition">di buoi ecc., emettere muggiti.</div>
+                    <span class="bibl">Rif: De Mauro</span>
+                </div>
+
+                <div id="n_ammarrate" class="entry t-term">
+                    <div class="entry-head"><span class="lemma">Ammarrare</span> <a href="#t_ammarrate" class="back-ref">↑ Torna</a></div>
+                    <div class="definition">(o amarrare) v. tr. [dal fr. amarrer, di origine oland.]. – Ormeggiare (una nave); è un francesismo che, nel linguaggio tecn. della marina, è ormai quasi totalmente abbandonato.</div>
+                    <span class="bibl">Rif: Treccani</span>
+                </div>
+
+                <div id="n_sbrindellata" class="entry t-term"><div class="entry-head"><span class="lemma">Sbrindellare</span> <a href="#t_sbrindellata" class="back-ref">↑ Torna</a></div><div class="definition">lacerata, ridotta a brandelli dal vento impetuoso. L'immagine sottolinea la violenza della tempesta e la fragilità dell'imbarcazione.</div><span class="bibl">Rif: De Mauro</span></div>
+
+                <div id="n_beccaio" class="entry t-term"><div class="entry-head"><span class="lemma">Beccaio</span> <a href="#t_beccaio" class="back-ref">↑ Torna</a></div><div class="definition">Termine regionale(centro meridionale) per indicare il mestiere del macellaio.</div><span class="bibl">Rif: De Mauro</span></div>
+                
+                <div id="n_baiocco" class="entry t-term"><div class="entry-head"><span class="lemma">Baiocco</span> <a href="#t_baiocco" class="back-ref">↑ Torna</a></div><div class="definition">Antica moneta di poco valore. Nel testo, Padron Cipolla la usa in senso figurato per dire cinicamente che non scommetterebbe un soldo sulla sopravvivenza di Bastianazzo e Menico in mare.</div><span class="bibl">Rif: De Mauro</span></div>
+
+                <div id="n_bettola" class="entry t-term"><div class="entry-head"><span class="lemma">Bettola</span> <a href="#t_bettola" class="back-ref">↑ Torna</a></div><div class="definition">parola comune. Osteria di infimo rango e mal frequentata.</div><span class="bibl">Rif: De Mauro</span></div>
+
+                <div id="n_accoppare" class="entry t-term"><div class="entry-head"><span class="lemma">Accoppare</span> <a href="#t_accoppare" class="back-ref">↑ Torna</a></div><div class="definition">uccidere in modo brutale. Si intende la forza violenta dei pugni che Mastro Turi Zuppiddu distribuisce per scherzo.</div><span class="bibl">Rif: De Mauro</span></div>
+
+                <div id="n_buscare" class="entry t-term"><div class="entry-head"><span class="lemma">Buscare</span> <a href="#t_buscare" class="back-ref">↑ Torna</a></div><div class="definition">Parola poco usata. Procacciarsi, cercare, viene usato con malizia per insinuare che la Santuzza e suo padre stiano facendo ottimi affari grazie alla folla rifugiatasi all'osteria per la pioggia.</div><span class="bibl">Rif: De Mauro</span></div>
+
+                <div id="n_speziale" class="entry t-term"><div class="entry-head"><span class="lemma">Speziale</span> <a href="#t_speziale" class="back-ref">↑ Torna</a></div><div class="definition">termine popolare a basso uso. Farmacista, droghiere.</div><span class="bibl">Rif: De Mauro</span></div>
+
+                <div id="n_avventore" class="entry t-term"><div class="entry-head"><span class="lemma">Avventore</span> <a href="#t_avventore" class="back-ref">↑ Torna</a></div><div class="definition">termine comune. Cliente di un negozio, frequentatore di un locale pubblico.</div><span class="bibl">Rif: De Mauro</span></div>
+
+                <div id="n_abburattava" class="entry t-term"><div class="entry-head"><span class="lemma">Abburattare</span> <a href="#t_abburattava" class="back-ref">↑ Torna</a></div><div class="definition">il modo in cui la Zuppidda recitava le preghiere, in modo meccanico, precipitoso e agitato, simile al setaccio per far scendere la farina.</div><span class="bibl">Rif: De Mauro</span></div>
+                
+                <div id="n_paranza" class="entry t-term">
+                    <div class="entry-head"><span class="lemma">Paranza</span> <a href="#t_paranza" class="back-ref">↑ Torna</a></div>
+                    <div class="definition">Termine specialistico marinaresco. Imbarcazione da pesca attrezzata con albero a vela latina, fiocco e bompresso. Si intende la "Provvidenza", l'imbarcazione utilizzata da Bastianazzo e Menico.</div>
+                    <span class="bibl">Rif: De Mauro</span>
+                </div>
+
+                <div id="n_buffo" class="entry t-term"><div class="entry-head"><span class="lemma">Buffo</span> <a href="#t_buffo" class="back-ref">↑ Torna</a></div><div class="definition">termine comune. Soffio di vento, folata.</div><span class="bibl">Rif: De Mauro</span></div>
+
+                <div id="n_tramontana" class="entry t-term"><div class="entry-head"><span class="lemma">Tramontana</span> <a href="#t_tramontana" class="back-ref">↑ Torna</a></div><div class="definition">termine comune. Vento freddo e secco che spira da nord.</div><span class="bibl">Rif: De Mauro</span></div>
+
+                <div id="n_cheto" class="entry t-term"><div class="entry-head"><span class="lemma">Cheto</span> <a href="#t_cheto" class="back-ref">↑ Torna</a></div><div class="definition">Aggettivo usato per descrivere la pioggia "fina e cheta" (tranquilla, silenziosa) che cade la sera, in contrasto con l'agitazione dei protagonisti.</div><span class="bibl">Rif: De Mauro</span></div>
+
+                <div id="n_sciara" class="entry t-term">
+                    <div class="entry-head"><span class="lemma">Sciara</span> <a href="#t_sciara" class="back-ref">↑ Torna</a></div>
+                    <div class="definition">Termine regionale (Siciliano). Accumulo di detriti vulcanici solidificati che si depositano ai lati della strada o sulla superficie di una colata lavica.</div>
+                    <span class="bibl">Rif: De Mauro</span>
+                </div>
+
+                <div id="n_cred" class="entry t-term"><div class="entry-head"><span class="lemma">Credenza</span> <a href="#t_cred" class="back-ref">↑ Torna</a></div><div class="definition">"credito" o debito. I lupini sono stati presi "a credenza" dallo Zio Crocifisso, e se la barca affonda, il debito distruggerà la famiglia.</div><span class="bibl">Rif: De Mauro</span></div>
+                
+
+                <div class="section-header">2. Sintagmi</div>
+
+                <div id="n_giuda" class="entry t-phrase">
+                    <div class="entry-head"><span class="lemma">Nero come l'anima di Giuda</span> <a href="#t_giuda" class="back-ref">↑ Torna</a></div>
+                    <div class="definition">Espressione metaforica che indica un'oscurità assoluta e sinistra, legata all'idea di tradimento. "Nero come l'anima di Giuda (Cecco). Verga descrive l'oscurità del giorno tempestoso, legandosi tematicamente al "settembre traditore".</div>
+                    <span class="bibl">Rif: Cecco; De Mauro</span>
+                </div>
+                
+                <div id="n_colpo" class="entry t-phrase"><div class="entry-head"><span class="lemma">Colpo di mare</span> <a href="#t_colpo" class="back-ref">↑ Torna</a></div><div class="definition">Si indica l'urto improvviso e violento dei flutti agitati; in siciliano corrisponde a "corpu di mari". Nel testo descrive la pericolosità delle mareggiate improvvise che possono colpire i pescatori.</div><span class="bibl">Rif: Cecco</span></div>
+
+                 <div id="n_poppa" class="entry t-phrase">
+                    <div class="entry-head"><span class="lemma">Diavolo in poppa</span> <a href="#t_poppa" class="back-ref">↑ Torna</a></div>
+                    <div class="definition">Navigare con vento favorevole: al figurato, avere fortuna. Tuttavia nel contesto marinaresco, può indicare anche una spinta violenta e incontrollabile del vento. Si riferisce alle barche con vele "sbrindellate", che passano in lontananza in mezzo alla tempesta.</div>
+                    <span class="bibl">Rif: Macaluso Storaci</span>
+                </div>
+
+                <div id="n_naso" class="entry t-phrase"><div class="entry-head"><span class="lemma">Tenere pel naso</span> <a href="#t_naso" class="back-ref">↑ Torna</a></div><div class="definition">Menare pel naso (Cecco). Aggirare qualcuno a proprio piacimento o burlarsene. Nel testo si descrive l'atto di Vanni Pizzuto che, distratto a guardare chi passa, tiene fisicamente e metaforicamente per il naso i clienti mentre fa loro la barba.</div><span class="bibl">Rif: Cecco</span></div>
+                
+                <div id="n_barone" class="entry t-phrase"><div class="entry-head"><span class="lemma">Barone della casa</span> <a href="#t_barone" class="back-ref">↑ Torna</a></div><div class="definition">Lu primu figghiu è baruni (Pitrè, Cecco). Espressione idiomatica per indicare il primogenito che eredita il comando. Nel testo viene usato con "greve ironia" dagli avventori dell'osteria al figlio della Locca, suggerendogli che se il fratello Menico dovesse morire in mare, lui diventerebbe il "padrone di casa".</div><span class="bibl">Rif: Pitrè</span></div>
+
+                <div id="n_ventre" class="entry t-phrase">
+                    <div class="entry-head"><span class="lemma">Mani sul ventre</span> <a href="#t_ventre" class="back-ref">↑ Torna</a></div>
+                    <div class="definition">Gesto ancestrale che simboleggia la solidarietà materna e comunica silenziosamente e "senza dir nulla" (Verga 1881) l'annuncio di un lutto. Nel testo verga utilizza questa espressione quando Maruzza viene accolta dalle vicine con questo gesto (colle mani sul ventre) per farle capire che Bastianazzo è morto.</div>
+                    <span class="bibl">Rif: Cecco</span>
+                </div>
+
+                 <div id="n_unghie" class="entry t-phrase"><div class="entry-head"><span class="lemma">Unghie nei capelli</span> <a href="#t_unghie" class="back-ref">↑ Torna</a></div><div class="definition">Cacciarsi le mani nei capelli (Cecco). Espressione fisica e idiomatica della disperazione più profonda e improvvisa. Nel testo descrive la reazione violenta di Maruzza nel momento in cui realizza la tragedia del naufragio.</div><span class="bibl">Rif: Cecco</span></div>
+
+                <div class="section-header">3. Espressioni fraseologiche o formulari</div>
+
+                <div id="n_diavolo" class="entry t-expl">
+                    <div class="entry-head"><span class="lemma">Fare il diavolo</span> <a href="#t_diavolo" class="back-ref">↑ Torna</a></div>
+                    <div class="definition">Vale "imperversare", o agitarsi, (De Mauro). Viene utilizzato da Verga per descrivere la furia del vento dopo la mezzanotte.</div>
+                    <span class="bibl">Rif: De Mauro</span>
+                </div>
+
+                <div id="n_protestante" class="entry t-expl">
+                    <div class="entry-head"><span class="lemma">Fare il protestante</span> <a href="#t_protestante" class="back-ref">↑ Torna</a></div>
+                    <div class="definition">Nel contesto siciliano dell'epoca "Fare il protestante" (Cecco) significava comportarsi da miscredente o non rispettare le pratiche religiose. Nel testo, Piedipapera accusa Padron 'Ntoni di fare il protestante perché non è andato in chiesa, essendo angustiato per il carico in mare.</div>
+                    <span class="bibl">Rif: Cecco</span>
+                </div>
+                
+                <div id="n_figlie" class="entry t-expl"><div class="entry-head"><span class="lemma">Figlie di Maria</span> <a href="#t_figlie" class="back-ref">↑ Torna</a></div><div class="definition">Associazione devozionale femminile.</div></div>
+
+                <div id="n_tarantola" class="entry t-expl"><div class="entry-head"><span class="lemma">Male della tarantola</span> <a href="#t_tarantola" class="back-ref">↑ Torna</a></div><div class="definition">Male della tarantola (Cecco). Per tarantola si intende agitazione e irrequietezza, simile alla reazione alla visione di un ragno o al suo morso. Nel testo Verga utilizza il termine legandolo all'angosciato Padron 'Ntoni sulla riva in attesa della barca.</div><span class="bibl">Rif: Cecco</span></div>
+
+                <div id="n_cielo" class="entry t-expl">
+                    <div class="entry-head"><span class="lemma">Pigliare il cielo a pugni</span> <a href="#t_cielo" class="back-ref">↑ Torna</a></div>
+                    <div class="definition">Nun si pò pigghiari lu celu a pugna (Pitrè). Si intende tentare l'impossibile o ribellarsi inutilmente contro il destino. Padron Cipolla usa questa espressione per ribadire che Padron 'Ntoni ha sbagliato a voler cambiare mestiere per arricchirsi, sfidando l'ordine naturale delle cose.</div>
+                    <span class="bibl">Rif: Pitrè</span>
+                </div>
+
+                <div class="section-header">4. Proverbi</div>
+
+                <div id="n_mula" class="entry t-proverb">
+                    <div class="entry-head"><span class="lemma">Quando hanno perso la mula...</span> <a href="#t_mula" class="back-ref">↑ Torna al testo</a></div>
+                    <div class="definition">
+                        <p>L’espressione non è inclusa esplicitamente nella Lista dei proverbi di Verga ricavata dal Pitrè e riportata in appendice, ma rappresenta una variante agricola e popolare del più noto «Serra la stalla quando son fuggiti i buoi» (Pitrè, II, 45). Il termine «cavezza» corrisponde alla voce siciliana <em>capizza</em>, ovvero la fune o il cuoio con cui si tiene legato l’animale alla mangiatoia.</p>
+                        <p>Nel contesto narrativo del capitolo III, la frase viene pronunciata da Padron Fortunato Cipolla nella bottega di Pizzuto, mentre gli stanno facendo la barba. Il personaggio, descritto da Spitzer come colui che «sputasentenze» nel villaggio, utilizza questa massima per criticare l’ambizione dei Malavoglia, colpevoli di aver tentato di «fare i negozianti per arricchire» invece di limitarsi alla pesca. Attraverso il proverbio, Cipolla de-individualizza la tragedia della Provvidenza, trasformando la sventura di Padron 'Ntoni in una colpa derivante dall'aver abbandonato il proprio stato sociale; cercare rimedio (la cavezza) quando il danno (la perdita della mula) è ormai avvenuto è, nella spietata logica del coro del villaggio, l'atto finale della stoltezza di chi ha voluto sfidare il destino.</p>
+                    </div>
+                    <span class="bibl">Riferimenti: Pitrè; Spitzer 1956</span>
+                </div>
+
+                <div id="n_oste" class="entry t-proverb">
+                    <div class="entry-head"><span class="lemma">Chi fa l'oste deve far buon viso...</span> <a href="#t_oste" class="back-ref">↑ Torna al testo</a></div>
+                    <div class="definition">
+                        <p>«Cui havi putia havi a fari facci a tutti» (Cecco 2014), ed è riportato dall'autore nella Lista dei proverbi, nella sezione Osteria (Verga 2014: 373), secondo la forma toscana che occorre nel capitolo III. Chi gestisce un'attività commerciale è obbligato per interesse a mostrarsi cortese con ogni cliente.</p>
+                        <p>Nel contesto narrativo, l'affermazione è impiegata dalla Zuppidda per rispondere con malizia alla Santuzza durante la messa in chiesa: la Zuppidda usa il proverbio per giustificare il proprio pettegolezzo, suggerendo che l'atteggiamento devoto e accogliente dell'ostessa sia solo una maschera dettata dal mestiere per coprire i suoi peccati, come la relazione con massaro Filippo.</p>
+                        <p>Secondo l'analisi di Leo Spitzer, l'uso di questo proverbio da parte della Zuppidda rappresenta una «citazione del coro» che serve a filtrare la narrazione attraverso il pensiero collettivo e i pregiudizi del villaggio, de-individualizzando il giudizio del narratore.</p>
+                    </div>
+                    <span class="bibl">Riferimenti: Pitrè; Spitzer 1956; Verga 2014</span>
+                </div>
+
+                <div id="n_credenza" class="entry t-proverb">
+                    <div class="entry-head"><span class="lemma">Chi fa credenza senza pegno...</span> <a href="#t_credenza" class="back-ref">↑ Torna al testo</a></div>
+                    <div class="definition">
+                        <p>«Cui fa cridenza senza aviri pignu, perdi l’amicu, la robba e lu gnegnu», (Pitrè, II, 44-45). Verga lo riporta nella sua Lista dei proverbi, nella sezione Debito (Verga 2014: 373), adattandolo alla forma toscana che occorre nel testo del romanzo.</p>
+                        <p>Nel contesto narrativo del terzo capitolo, l’affermazione viene pronunciata dalla Vespa per commentare con malizioso cinismo l'affare dei lupini. Mentre il villaggio è scosso dalla tempesta che ha colpito la Provvidenza, la Vespa utilizza il proverbio per spostare l'attenzione dalla tragedia umana dei Malavoglia (che hanno perso Bastianazzo) alla "sventura" economica dello zio Crocifisso: ella sostiene infatti che la vera disgrazia sia del vecchio usuraio, colpevole di aver dato il carico "a credenza" senza garanzie.</p>
+                        <p>Secondo l'analisi di Spitzer, l'uso di questa massima rientra nella tecnica della «pseudo-oggettività»: Verga non giudica direttamente l'avarizia dei suoi personaggi, ma lascia che sia il "coro" degli abitanti di Trezza a parlare attraverso sentenze popolari che cristallizzano la realtà in leggi economiche spietate e universali. In questo modo, il dolore individuale viene filtrato e quasi annullato dal ritmo del pensiero collettivo del villaggio.</p>
+                    </div>
+                    <span class="bibl">Riferimenti: Pitrè; Verga 2014; Spitzer 1956</span>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>
